@@ -1,6 +1,27 @@
-node_modules
+# Node modules
+node_modules/
+
+# Environment variables
 .env
-dist
-build
-logs
+.env.local
+.env.production
+
+# Build folders
+dist/
+build/
+
+# Logs
+logs/
 *.log
+npm-debug.log*
+
+# Prisma generated files
+generated/
+.prisma/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Optional
+coverage/
