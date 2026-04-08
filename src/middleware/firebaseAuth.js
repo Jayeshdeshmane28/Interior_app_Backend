@@ -1,4 +1,3 @@
-
 import admin from "../config/firebase.js";
 
 export const verifyFirebaseToken = async (req, res, next) => {
@@ -10,12 +9,10 @@ export const verifyFirebaseToken = async (req, res, next) => {
     }
 
     const decoded = await admin.auth().verifyIdToken(token);
-
     req.user = decoded;
-
     next();
   } catch (error) {
-    console.error(error);
-    res.status(401).json({ message: "Unauthorized" });
+    console.error("Firebase token error:", error.message);
+    res.status(401).json({ message: "Unauthorized", debug: error.message });
   }
 };

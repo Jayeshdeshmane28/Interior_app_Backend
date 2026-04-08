@@ -1,10 +1,10 @@
 import express from "express";
-import { registerVendor } from "../controllers/vendorController.js";
+import { registerVendor } from "../controllers/vendor/vendorController.js";
 import { verifyFirebaseToken } from "../middleware/firebaseAuth.js";
 
 const router = express.Router();
 
-// router.post("/register", verifyFirebaseToken, registerVendor);
-router.post("/register", registerVendor);
+// Register uses Firebase token — vendor has no JWT yet at this point
+router.post("/register", verifyFirebaseToken, registerVendor);
 
 export default router;

@@ -1,10 +1,14 @@
-import prisma from "../config/prisma.js";
+import prisma from "../../config/prisma.js";
 
 export const getProfile = async (req, res) => {
   try {
     const user = await prisma.user.findUnique({
-      where: { phone: req.user.phone_number }
+      where: { id: req.user.id },
     });
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
 
     res.json(user);
   } catch (error) {
