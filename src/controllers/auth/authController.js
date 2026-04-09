@@ -8,11 +8,35 @@ export const userLogin = async (req, res) => {
   try {
     const { uid, phone_number, email, name, picture } = req.user;
 
+    // Step 1: Try to find user by Firebase UID (normal returning user)
     let user = await prisma.user.findUnique({
       where: { firebaseUid: uid },
     });
 
+    if (!user && phone_number) {
+      // Step 2: Firebase UID not found — check if this phone already exists
+      // (happens when user logged in before migrations were complete,
+      //  or the same phone re-registered with a fresh Firebase account)
+      user = await prisma.user.findUnique({
+        where: { phone: phone_number },
+      });
+
+      if (user) {
+        // Step 3a: Phone exists → update it with the correct Firebase UID
+        user = await prisma.user.update({
+          where: { id: user.id },
+          data: {
+            firebaseUid: uid,
+            email: email || user.email,
+            name: name || user.name,
+            avatar: picture || user.avatar,
+          },
+        });
+      }
+    }
+
     if (!user) {
+      // Step 3b: Completely new user — create fresh record
       user = await prisma.user.create({
         data: {
           firebaseUid: uid,

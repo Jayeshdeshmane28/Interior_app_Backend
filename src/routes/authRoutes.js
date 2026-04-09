@@ -1,20 +1,21 @@
-import express from "express";
-import { userLogin, vendorLogin, logout } from "../controllers/auth/authController.js";
-import { refreshAccessToken } from "../controllers/auth/refreshController.js";
-import { verifyFirebaseToken } from "../middleware/firebaseAuth.js";
+    import express from "express";
+    import { userLogin, vendorLogin, logout } from "../controllers/auth/authController.js";
+    import { refreshAccessToken } from "../controllers/auth/refreshController.js";
+    import { verifyFirebaseToken } from "../middleware/firebaseAuth.js";
 
-const router = express.Router();
+    const router = express.Router();
 
-// Flutter mobile app — User login / auto-register
-router.post("/login", verifyFirebaseToken, userLogin);
+    // Flutter mobile app — User login / auto-register
 
-// React vendor web app — Vendor login
-router.post("/vendor/login", verifyFirebaseToken, vendorLogin);
+    router.post("/login", verifyFirebaseToken, userLogin);
 
-// Silent token refresh — no middleware, refreshToken in body
-router.post("/refresh", refreshAccessToken);
+    // React vendor web app — Vendor login
+    router.post("/vendor/login", verifyFirebaseToken, vendorLogin);
 
-// Logout — clears refreshToken from DB, invalidates session
-router.post("/logout", logout);
+    // Silent token refresh — no middleware, refreshToken in body
+    router.post("/refresh", refreshAccessToken);
 
-export default router;
+    // Logout — clears refreshToken from DB, invalidates session
+    router.post("/logout", logout);
+
+    export default router;
